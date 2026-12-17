@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="research.css">
   <link rel="stylesheet" href="academic.css?v=blue-balanced-20261126">
   <script defer src="assets/lucide.min.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=draft-contact-20261217"></script>
 </head>
 <body>
   <a class="skip-link" href="index.html#main">Skip to content</a>
@@ -78,7 +78,13 @@
           <h3>Measuring Physical Climate Risk at the Establishment and Firm Levels</h3>
           <p class="paper-meta">Xin Chang, Lulu Di, Fang Qian, Shuoge Qian, and Lei Zhou · 2026</p>
           <p class="paper-summary">We measure climate risk across the locations where U.S. firms operate. Using establishment sales and employment as weights, we examine how persistent climate exposure and disaster losses relate to firm sales, employment, and valuation from 1990 to 2022.</p>
-          <div class="paper-actions"><a href="mailto:C220040@e.ntu.edu.sg"><i data-lucide="mail" aria-hidden="true"></i>Draft available upon request</a></div>
+          <div class="paper-actions">
+            <a id="draft-request" href="mailto:C220040@e.ntu.edu.sg" aria-controls="draft-contact" aria-expanded="false"><i data-lucide="mail" aria-hidden="true"></i>Draft available upon request</a>
+          </div>
+          <div id="draft-contact" class="paper-actions" hidden>
+            <span id="draft-address">C220040@e.ntu.edu.sg</span>
+            <button type="button" class="text-button" id="copy-draft-address" title="Copy email address"><i data-lucide="copy" aria-hidden="true"></i><span aria-live="polite">Copy email</span></button>
+          </div>
           </div>
           <figure class="research-figure">
             <a href="assets/establishment-locations.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size map of establishment locations"><img src="assets/establishment-locations.png" alt="Map of establishment locations across the contiguous United States, with dense operating footprints around major metropolitan areas." loading="lazy"></a>

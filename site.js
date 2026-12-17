@@ -14,6 +14,34 @@
     navigation.classList.toggle('is-open', open);
   });
   navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  const request = document.getElementById('draft-request');
+  if (request) {
+    const contact = document.getElementById('draft-contact');
+    const address = document.getElementById('draft-address');
+    const copy = document.getElementById('copy-draft-address');
+    const label = copy.querySelector('span');
+    let resetLabel;
+    // Keep the mailto action, but also show the address when no mail app opens.
+    request.addEventListener('click', () => {
+      contact.hidden = false;
+      request.setAttribute('aria-expanded', 'true');
+    });
+    copy.addEventListener('click', async () => {
+      clearTimeout(resetLabel);
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        label.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        label.textContent = 'Email selected';
+      }
+      resetLabel = setTimeout(() => { label.textContent = 'Copy email'; }, 3000);
+    });
+  }
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
       closeMenu();
